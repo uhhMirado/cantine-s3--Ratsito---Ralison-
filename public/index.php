@@ -1,10 +1,10 @@
 <?php
-
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -50,6 +50,17 @@ Flight::route('POST /reserver', function () {
         'date_fin' => (string) $donnees->date_fin,
     ];
     $dateJour = (string) $donnees->date_jour;
+
+    $codesMenus = $pdo->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
+
+    // Ordre fixe : R1 puis R2. Le premier refus s'affiche seul.
+    $erreur = Validation::r1($saisie['client'], $saisie['menu'], $saisie['couverts'], $codesMenus)
+        ?? Validation::r2($saisie['date_debut'], $saisie['date_fin']);
+
+    if ($erreur !== null) {
+        afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
+        return;
+    }
 
     $requete = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)

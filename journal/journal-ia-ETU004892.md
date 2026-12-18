@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N°  | Date       | Outil  | Demande (résumé)                        | Réponse : gardée, modifiée ou rejetée (pourquoi)       | Vérification faite                                     | Hash du commit |
 | --- | ---------- | ------ | --------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | -------------- |
-| 1   | 2026-12-18 | Claude | To make me the function afficherAccueil | I kept it because it works cuz mine didnt want to work | Yes i verified it line by line and i understand it now |                |
-| 2   |            |        |                                         |                                                        |                                                        |                |
+| 1   | 2026-12-18 | Claude | To make me the function afficherAccueil | I kept it because it works cuz mine didnt want to work | Yes i verified it line by line and i understand it now | a3f7a09        |
+| 2   | 2026-12-18 | Claude |                                         |                                                        |                                                        |                |
 
 ## Bilan personnel
 
