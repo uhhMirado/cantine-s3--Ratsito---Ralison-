@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App;
 use DateTimeImmutable;
 use DateTimeZone;
+use PDO;
 
 final class Validation
 {
@@ -46,7 +47,7 @@ final class Validation
         return null;
     }
 
-    private static function lireDate(string $valeur): ?DateTimeImmutable
+    public static function lireDate(string $valeur): ?DateTimeImmutable
     {
         if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $valeur, $morceaux)) {
             return null;
@@ -57,5 +58,55 @@ final class Validation
         }
 
         return DateTimeImmutable::createFromFormat('!Y-m-d', $valeur, new DateTimeZone('UTC')) ?: null;
+    }
+    
+    public static function r3(string $dateJour, string $dateDebut): ?string
+    {
+        $jour = self::lireDate($dateJour);
+        $debut = self::lireDate($dateDebut);
+
+        if ($jour === null || $debut === null) {
+            return 'R3 : la date du jour ou la date de début est invalide.';
+        }
+
+        $ecart = (int) $jour->diff($debut)->format('%r%a');
+        if ($ecart < 2) {
+            return 'R3 : le premier jour doit tomber au moins 2 jours après la date du jour.';
+        }
+
+        return null;
+    }
+
+    
+    public static function r4(PDO $pdo, string $dateDebut, string $dateFin, int $couverts): ?string
+    {
+        $debut = self::lireDate($dateDebut);
+        $fin = self::lireDate($dateFin);
+
+        if ($debut === null || $fin === null) {
+            return 'R4 : les dates de la période sont invalides.';
+        }
+        
+        $requete = $pdo->prepare(
+            "SELECT COALESCE(SUM(CAST(couverts AS INTEGER)), 0)
+             FROM reservations
+             WHERE statut = 'confirmee'
+               AND date_debut <= :jour
+               AND date_fin >= :jour"
+        );
+
+        for ($jour = $debut; $jour <= $fin; $jour = $jour->modify('+1 day')) {
+            $libelle = $jour->format('Y-m-d');
+
+            $requete->execute([':jour' => $libelle]);
+            $dejaReserves = (int) $requete->fetchColumn();
+
+            if ($dejaReserves + $couverts > 120) {
+                $disponibles = max(0, 120 - $dejaReserves);
+                return "R4 : le $libelle, il ne reste que $disponibles couvert(s) disponible(s).";
+            }
+        }
+
+        return null;
     }
 }

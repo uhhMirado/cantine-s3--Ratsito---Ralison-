@@ -53,9 +53,11 @@ Flight::route('POST /reserver', function () {
 
     $codesMenus = $pdo->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
 
-    // Ordre fixe : R1 puis R2. Le premier refus s'affiche seul.
+    
     $erreur = Validation::r1($saisie['client'], $saisie['menu'], $saisie['couverts'], $codesMenus)
-        ?? Validation::r2($saisie['date_debut'], $saisie['date_fin']);
+        ?? Validation::r2($saisie['date_debut'], $saisie['date_fin'])
+        ?? Validation::r3($dateJour, $saisie['date_debut'])
+        ?? Validation::r4($pdo, $saisie['date_debut'], $saisie['date_fin'], (int) $saisie['couverts']);
 
     if ($erreur !== null) {
         afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
