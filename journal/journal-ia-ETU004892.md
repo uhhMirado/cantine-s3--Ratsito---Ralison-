@@ -11,10 +11,10 @@
 
 Une ligne par demande.
 
-| N°  | Date       | Outil  | Demande (résumé)                        | Réponse : gardée, modifiée ou rejetée (pourquoi)       | Vérification faite                                     | Hash du commit |
-| --- | ---------- | ------ | --------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | -------------- |
-| 1   | 2026-12-18 | Claude | To make me the function afficherAccueil | I kept it because it works cuz mine didnt want to work | Yes i verified it line by line and i understand it now | a3f7a09        |
-| 2   | 2026-12-18 | Claude |                                         |                                                        |                                                        |                |
+| N°  | Date       | Outil  | Demande (résumé)                        | Réponse : gardée, modifiée ou rejetée (pourquoi)                          | Vérification faite                                     | Hash du commit |
+| --- | ---------- | ------ | --------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------ | -------------- |
+| 1   | 2026-12-18 | Claude | To make me the function afficherAccueil | I kept it because it works cuz mine didnt want to work                    | Yes i verified it line by line and i understand it now | a3f7a09        |
+| 2   | 2026-12-18 | Claude | To make me the function lireDate        | I kept it because i couldnt find how to read the date and it works so yea | Yes i verified                                         | 1f996dc        |
 
 ## Bilan personnel
 

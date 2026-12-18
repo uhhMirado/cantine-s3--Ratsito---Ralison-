@@ -89,9 +89,11 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1.
-2.
-3.
+1. Un navigatuer ou un champ nombre peut etre contourne: on peut envoyer la requete directement par example avec curl. Suel le controle cote serveur, seul le controle cote serveur dans src/calidation.php garanti que la regle est applique
+
+2. La règle est appliquée dans la requête de Validation::r4, avec statut = 'confirmee'. Sans cette condition, les places d'une réservation annulée resteraient bloquées : Mme Hanta refuserait des demandes qu'elle pourrait servir.
+
+3. Un ordre fixe rend le message prévisible, avec une seule raison affichée. Par exemple, couverts = 51 avec un début le jour même viole R1 et R3 : c'est le message R1 qui s'affiche, car R1 est vérifiée en premier.
 
 ### Niveau 2
 

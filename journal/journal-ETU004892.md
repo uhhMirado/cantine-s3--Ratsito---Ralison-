@@ -12,11 +12,11 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-| ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 2026-12-18 | T1    | a3f7a09        |                                 |                                          |
-|            |       |                |                                 |                                          |
-|            |       |                |                                 |                                          |
+| Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros)                                        | Relecture croisée (qui a relu, remarque)    |
+| ---------- | ----- | -------------- | ---------------------------------------------------------------------- | ------------------------------------------- |
+| 2026-12-18 | T1    | a3f7a09        | N1-01(it worked because we didnt finish the T2 yet so it saved)        | B, it saved because I didnt yet finished T2 |
+| 2026-12-18 | T2    | 1f996dc        | N1-05 it didnt worked because their was to many plates, N1-14 It saved | B                                           |
+| 2026-12-18 | T6    |                | N2-10, N2-16, N2-19                                                    | B                                           |
 
 ## Difficultés rencontrées
 

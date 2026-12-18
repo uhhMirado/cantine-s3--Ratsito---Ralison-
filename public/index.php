@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Validation;
 use App\Tarif;
+use App\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -97,4 +98,58 @@ Flight::route('POST /reserver', function () {
     afficherAccueil("Réservation n° $numero enregistrée : montant $montantAr.", 'succes', [], $dateJour);
 });
 
+Flight::route('POST /annuler/@id', function ($id) {
+    $id = (int) $id;
+    $dateJour = (string) Flight::request()->data->date_jour;
+    $pdo = Database::connexion();
+
+    $requete = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+    $requete->execute([':id' => $id]);
+    $reservation = $requete->fetch(PDO::FETCH_ASSOC);
+
+    if ($reservation === false) {
+        afficherAccueil("R8 : la réservation n° $id est inconnue.", 'erreur', [], $dateJour);
+        return;
+    }
+
+    if ($reservation['statut'] === 'annulee') {
+        afficherAccueil("R8 : la réservation n° $id est déjà annulée.", 'erreur', [], $dateJour);
+        return;
+    }
+
+    if (Validation::lireDate($dateJour) === null) {
+        afficherAccueil('R8 : la date du jour est invalide.', 'erreur', [], $dateJour);
+        return;
+    }
+
+    $ecart = Tarif::ecart($dateJour, $reservation['date_debut']);
+    $pourcentage = Annulation::pourcentage($ecart);
+
+    if ($pourcentage === null) {
+        afficherAccueil("R8 : la réservation n° $id a déjà commencé, annulation refusée.", 'erreur', [], $dateJour);
+        return;
+    }
+
+    // Division entière : le remboursement ne contient jamais de décimales.
+    $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+    // Le montant d'origine n'est pas modifié : on change seulement le statut et le remboursement.
+    $miseAJour = $pdo->prepare(
+        "UPDATE reservations
+         SET statut = 'annulee', date_annulation = :jour, remboursement = :remboursement
+         WHERE id = :id"
+    );
+    $miseAJour->execute([
+        ':jour' => $dateJour,
+        ':remboursement' => $remboursement,
+        ':id' => $id,
+    ]);
+    $montantAr = number_format($remboursement, 0, '', ' ') . ' Ar';
+    afficherAccueil(
+        "Réservation n° $id annulée : remboursement de $montantAr ($pourcentage %).",
+        'succes',
+        [],
+        $dateJour
+    );
+});
 Flight::start();
