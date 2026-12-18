@@ -12,11 +12,12 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-| ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 2026-12-18 | T3-R3 | e9af0ff        | N1-18                           | A                                        |
-| 2026-12-18 | T3-R4 | e9af0ff        | N1-20, N1-22, N1-24             | A                                        |
-|            |       |                |                                 |                                          |
+| Date       | Tâche       | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
+| ---------- | ----------- | -------------- | ------------------------------- | ---------------------------------------- |
+| 2026-12-18 | T3-R3       | e9af0ff        | N1-18                           | A                                        |
+| 2026-12-18 | T3-R4       | e9af0ff        | N1-20, N1-22, N1-24             | A                                        |
+| 2026-12-18 | T5-R5+R6+R7 | be284db        | N2-1, N2-5, N2-9                | A                                        |
+| 2026-12-18 | T5-R5+R6+R7 |                | N2-11, N2-15, N2-18             | A                                        |
 
 ## Difficultés rencontrées
 

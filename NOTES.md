@@ -97,6 +97,8 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1.
-2.
-3.
+1. In PHP, 0.1 + 0.2 == 0.3 actually returns false because floats are stored in binary, and 0.1 can't be represented precisely. When dealing with Ariary, even tiny rounding errors can throw off totals by a few Ar. Using integers avoids all that mess since they stay exact, and intdiv lets you divide cleanly without decimals.
+
+2. If we deleted the row, we'd lose track of the original amount and when it was canceled. Keeping it lets us easily check how much was refunded and the exact cancellation date.
+
+3. Using a fixed date keeps our tests consistent—they'll give the exact same result today or tomorrow. Edge cases like "starts in 2 days" won't randomly break, and it's much easier to reproduce bugs reliably.
