@@ -1,4 +1,4 @@
-# Journal IA : ETU<numéro>
+# Journal IA : ETU<004646>
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
@@ -13,10 +13,10 @@ Une ligne par demande.
 
 | N°  | Date       | Outil  | Demande (résumé)                         | Réponse : gardée, modifiée ou rejetée (pourquoi)     | Vérification faite | Hash du commit |
 | --- | ---------- | ------ | ---------------------------------------- | ---------------------------------------------------- | ------------------ | -------------- |
-| 1   | 2026-12-18 | claude | explication de "lireDate" et function r3 | gardee parce que la function est facile a comprendre | faite              |                |
-| 2   | 2026-12-18 | claude | function r4                              | modifiee la requete sql                              | faite              |                |
+| 1   | 2026-12-18 | claude | explication de "lireDate" et function r3 | gardee parce que la function est facile a comprendre | faite              | e9af0ff        |
+| 2   | 2026-12-18 | claude | function r4                              | modifiee la requete sql                              | faite              | e9af0ff        |
 
 ## Bilan personnel
 
 - Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :
-- Une partie de mon code que je sais expliquer sans l'aide de l'IA :
+- Une partie de mon code que je sais expliquer sans l'aide de l'IA : je saurais explique sans ia la requete

@@ -5,6 +5,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Validation;
+use App\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -53,7 +54,7 @@ Flight::route('POST /reserver', function () {
 
     $codesMenus = $pdo->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
 
-    
+    // Ordre fixe : R1, R2, R3, R4. Le premier refus s'affiche seul.
     $erreur = Validation::r1($saisie['client'], $saisie['menu'], $saisie['couverts'], $codesMenus)
         ?? Validation::r2($saisie['date_debut'], $saisie['date_fin'])
         ?? Validation::r3($dateJour, $saisie['date_debut'])
@@ -64,9 +65,21 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    // R5, R6, R7 : calcul du montant.
+    $requetePrix = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+    $requetePrix->execute([':code' => $saisie['menu']]);
+    $prixCouvert = (int) $requetePrix->fetchColumn();
+
+    $montant = Tarif::calculer(
+        $prixCouvert,
+        (int) $saisie['couverts'],
+        Tarif::nbJours($saisie['date_debut'], $saisie['date_fin']),
+        Tarif::ecart($dateJour, $saisie['date_debut'])
+    );
+
     $requete = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)'
     );
     $requete->execute([
         ':client' => $saisie['client'],
@@ -74,12 +87,14 @@ Flight::route('POST /reserver', function () {
         ':couverts' => $saisie['couverts'],
         ':date_debut' => $saisie['date_debut'],
         ':date_fin' => $saisie['date_fin'],
+        ':montant' => $montant,
         ':statut' => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
 
     $numero = $pdo->lastInsertId();
-    afficherAccueil("Réservation n° $numero enregistrée.", 'succes', [], $dateJour);
+    $montantAr = number_format($montant, 0, '', ' ') . ' Ar';
+    afficherAccueil("Réservation n° $numero enregistrée : montant $montantAr.", 'succes', [], $dateJour);
 });
 
 Flight::start();

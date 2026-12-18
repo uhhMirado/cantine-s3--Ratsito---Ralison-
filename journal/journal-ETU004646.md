@@ -1,4 +1,4 @@
-# Journal de travail : ETU<numéro>
+# Journal de travail : ETU<004646>
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
 
@@ -14,8 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 2026-12-18 | T3-R3 |                |                                 |                                          |
-| 2026-12-18 | T3-R4 |                |                                 |                                          |
+| 2026-12-18 | T3-R3 | e9af0ff        | N1-18                           | A                                        |
+| 2026-12-18 | T3-R4 | e9af0ff        | N1-20, N1-22, N1-24             | A                                        |
 |            |       |                |                                 |                                          |
 
 ## Difficultés rencontrées
@@ -25,3 +25,5 @@ Une ligne par tâche (ou par correction importante).
 ## Apprentissages
 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+
+je comprends mieux maintenant la notion de "COALESCE"
